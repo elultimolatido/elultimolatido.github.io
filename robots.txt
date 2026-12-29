@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elultimolatido.github.io/sitemap.xml
