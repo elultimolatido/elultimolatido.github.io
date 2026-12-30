@@ -596,9 +596,9 @@
       </ul>
       <div class="botones">
         <!-- El juego se vende en itch.io: aquí no hay descargas directas. -->
-        <a class="boton" href="https://hadanrios.itch.io/el-ultimo-latido">Comprar en itch.io · 1,50 dólares</a>
+        <a class="boton" id="comprar" href="https://hadanrios.itch.io/el-ultimo-latido">Comprar · 1,50 dólares</a>
       </div>
-      <p class="nota">Un solo pago para las dos versiones. La compra y la descarga se hacen en itch.io.</p>
+      <p class="nota">Un solo pago para las dos versiones. La compra se abre en una ventana segura de itch.io, sin salir de esta página. No hace falta tener cuenta.</p>
       <p class="nota">Windows: descomprime el .zip y abre ElUltimoLatido.exe. Android: abre el .apk y permite instalar apps de origen desconocido.</p>
       <p class="nota">Sin ventajas de pago: todas las armas y su poder se consiguen jugando.</p>
     </div>
@@ -630,6 +630,14 @@
   <p>El Último Latido · hecho con Godot 4</p>
   <p>Capturas reales del juego. Tipografía IM Fell English (SIL Open Font License).</p>
 </footer>
+
+<!-- La compra se abre en una ventana de itch.io; si el navegador la bloquea o el código no carga, el botón lleva a la página del juego. -->
+<script src="https://static.itch.io/api.js"></script>
+<script>
+  if (window.Itch) {
+    Itch.attachBuyButton(document.getElementById('comprar'), { user: 'hadanrios', game: 'el-ultimo-latido', width: 680, height: 560 });
+  }
+</script>
 
 </body>
 </html>
