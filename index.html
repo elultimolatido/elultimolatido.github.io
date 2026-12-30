@@ -54,7 +54,7 @@
   },
   "offers": {
     "@type": "Offer",
-    "price": "1.50",
+    "price": "2.49",
     "priceCurrency": "USD",
     "availability": "https://schema.org/InStock",
     "url": "https://hadanrios.itch.io/el-ultimo-latido"
@@ -596,8 +596,10 @@
       </ul>
       <div class="botones">
         <!-- El juego se vende en itch.io: aquí no hay descargas directas. -->
-        <a class="boton" id="comprar" href="https://hadanrios.itch.io/el-ultimo-latido">Comprar · 1,50 dólares</a>
+        <a class="boton" id="comprar" href="https://hadanrios.itch.io/el-ultimo-latido">Comprar · 2,49 dólares</a>
       </div>
+      <!-- Oferta de invierno en itch.io: se muestra sola hasta que termina. -->
+      <p class="nota" id="oferta" hidden><strong>Oferta de invierno: 50 % menos hasta el 5 de enero.</strong> El descuento se aplica solo al comprar.</p>
       <p class="nota">Un solo pago para las dos versiones. La compra se abre en una ventana segura de itch.io, sin salir de esta página. No hace falta tener cuenta.</p>
       <p class="nota">Windows: abre ElUltimoLatido.exe, sin instalar nada. Android: abre el .apk y permite instalar apps de origen desconocido.</p>
       <p class="nota">Sin ventajas de pago: todas las armas y su poder se consiguen jugando.</p>
@@ -627,6 +629,8 @@
 <!-- La compra se abre en una ventana de itch.io; si el navegador la bloquea o el código no carga, el botón lleva a la página del juego. -->
 <script src="https://static.itch.io/api.js"></script>
 <script>
+// La oferta desaparece sola el 5 de enero de 2027 a las 23:59 (hora de Argentina).
+if (Date.now() < Date.parse("2027-01-05T23:59:00-03:00")) document.getElementById("oferta").hidden = false;
   if (window.Itch) {
     Itch.attachBuyButton(document.getElementById('comprar'), { user: 'hadanrios', game: 'el-ultimo-latido', width: 680, height: 560 });
   }
